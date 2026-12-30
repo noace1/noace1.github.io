@@ -1,0 +1,215 @@
+/* Local refinements to Matery's Material cards, covers, timeline and mobile menu. */
+:root {
+  --sea: #14756f; --soft: #e8f4f1; --ink: #243a45; --paper: #fff;
+  --back: #f4f7f7; --light-ink: #60727e; --rule: #e6edec;
+  --shade: 0 4px 18px rgba(25, 57, 71, .075);
+}
+html {scroll-behavior:smooth; scroll-padding-top:73px}
+body.DarkMode {
+  --sea:#87d7ca; --soft:#254641; --ink:#e2edee; --paper:#192b33;
+  --back:#102027; --light-ink:#b6cace; --rule:#2b424b;
+}
+body, body.DarkMode {
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--back)!important; color:var(--ink); min-height:100vh;
+  display:flex; flex-direction:column;
+}
+body>main.content {flex:1 0 auto; min-height:0!important}
+body>.navbar-fixed {flex:none; z-index:998}
+body .container {width:min(86%,1136px); max-width:none}
+button {cursor:pointer; color:inherit; border:0; background:transparent; font:inherit}
+button:focus {background:transparent}
+:is(a,button,input):focus-visible {outline:3px solid #eeb860; outline-offset:3px}
+body a, body.DarkMode .post-category, #articleContent a, body .text-color {color:var(--sea)}
+body .card, body.DarkMode .card {background:var(--paper)!important; border-radius:14px; box-shadow:var(--shade); color:var(--ink)}
+/* Navigation */
+header #headNav {transition:background .25s,box-shadow .25s}
+header #headNav:not(.nav-transparent), body.DarkMode #headNav:not(.nav-transparent) {
+  background:linear-gradient(110deg,#15465a,#14776f)!important; box-shadow:0 2px 14px #09273024
+}
+header #headNav.nav-transparent, body.DarkMode #headNav.nav-transparent {background:transparent!important; box-shadow:none}
+#navContainer {width:min(89%,1240px)}
+header #headNav .brand-logo .logo-img {display:inline-block; height:30px; width:30px; filter:brightness(0) invert(1)!important; padding:0; margin-right:5px; transform:scale(2.45)}
+header #headNav .brand-logo .waves-effect {display:inline-flex; align-items:center; height:64px; gap:4px}
+header .brand-logo .logo-span {font-size:21px; font-weight:600; letter-spacing:.6px; vertical-align:middle}
+header .brand-logo .waves-effect, header #headNav .nav-menu a, header #headNav .sidenav-trigger {color:#fff}
+header .nav-menu a {position:relative; padding:0 14px; font-size:15px; text-shadow:0 1px 6px #142c4038}
+header .nav-menu a[aria-current]::after {
+  position:absolute; content:""; bottom:8px; left:23%; right:23%; height:2px; border-radius:4px; background:#c7f3ea
+}
+.sidenav .mobile-head.bg-color {background:linear-gradient(120deg,#14455a,#1b7670)!important}
+.sidenav .mobile-head img {filter:brightness(0) invert(1)}
+.sidenav .m-nav-item a[aria-current] {font-weight:700}
+/* The existing three Matery banner photos are selected by the reader. */
+.bg-cover {flex:none; margin-top:-64px!important; background-size:cover; background-position:center; color:#fff}
+.bg-cover:not(.index-cover), .bg-cover.post-cover {height:clamp(260px,36vh,400px)!important; padding:50px 0 0!important}
+.bg-cover.about-cover {background-image:url('/medias/banner/0.jpg')}
+.bg-cover:before {display:none}
+.bg-cover:after,body.DarkMode .bg-cover:after {
+  animation:none!important;
+  background:linear-gradient(180deg,rgba(3,26,42,.58),rgba(6,34,48,.36) 43%,rgba(4,27,44,.45))!important;
+  pointer-events:none
+}
+section.index-cover {height:clamp(425px,56vh,640px); position:relative; background:#13374a; padding-top:38px}
+.index-cover .landscapes, .index-cover .landscapes img {position:absolute; inset:0; height:100%; width:100%; object-fit:cover}
+.landscapes img {opacity:0; transition:opacity .7s ease}
+.landscapes img.selected {opacity:1}
+section.index-cover:after,body.DarkMode section.index-cover:after {
+  background:linear-gradient(180deg,rgba(1,25,43,.38),rgba(5,32,46,.12) 80%,rgba(4,20,35,.32)),
+    radial-gradient(ellipse at center,rgba(1,26,39,.49),rgba(3,26,37,.08) 68%)!important
+}
+.bg-cover .container {inset:auto!important; margin:auto; position:relative!important}
+.bg-cover .title,.bg-cover h1.post-title {
+  font-size:clamp(32px,3.15vw,46px); font-weight:600;
+  letter-spacing:2px; color:white; margin:0; line-height:1.35; text-shadow:0 2px 18px #0425334d
+}
+.index-cover .title {font-size:clamp(45px,4.7vw,68px); letter-spacing:.16em; padding-left:.16em}
+.index-cover .description span {display:inline-block}
+body.DarkMode .bg-cover .title,body.DarkMode .bg-cover h1.post-title {color:#fff!important}
+body.DarkMode .home-actions a i {color:inherit!important}
+.index-cover p.description {
+  color:#fff; margin:16px auto 30px; font-weight:400; font-size:clamp(16px,1.3vw,19px);
+  line-height:1.8; letter-spacing:1.2px; text-shadow:0 2px 8px #0821317d; text-wrap:balance
+}
+.home-actions {display:flex; justify-content:center; gap:18px}
+.home-actions a {
+  display:inline-flex; align-items:center; gap:10px; color:white!important;
+  border:1px solid #ffffffbf; border-radius:32px; font-size:15px; padding:11px 25px;
+  background:rgba(8,42,55,.17); transition:background .2s,transform .2s; backdrop-filter:blur(5px)
+}
+.home-actions a:hover {background:#ffffff31; transform:translateY(-2px)}
+.home-actions a:first-child {background:#f6fffcf2; color:#145563!important; border-color:transparent}
+.scene-dots {position:absolute; bottom:10px; display:flex; align-items:center; justify-content:center; z-index:3; width:100%}
+.scene-dots button {display:grid; place-items:center; padding:0 6px; height:40px; min-width:25px}
+.scene-dots button:before {content:""; background:#ffffff87; width:7px; height:7px; border-radius:6px; transition:width .22s}
+.scene-dots button[aria-pressed=true]:before {width:24px; background:white}
+/* Keep Matery's three-column cards. CSS grid also handles a filtered list. */
+.post-heading {display:flex; justify-content:space-between; align-items:center; gap:10px; padding:34px 0 18px; flex-wrap:wrap}
+.post-heading h2 {margin:0; font-size:22px; font-weight:600; letter-spacing:.8px; color:var(--ink)}
+.post-heading h2 i {margin-right:10px; font-size:19px; color:var(--sea)}
+.post-filters {display:flex; gap:4px; flex-wrap:wrap}
+.post-filters button {border-radius:22px; padding:7px 16px; color:var(--light-ink); font-size:14px}
+.post-filters button:hover,.post-filters button[aria-pressed=true] {background:var(--soft); color:var(--sea); font-weight:600}
+#articles {margin:0 auto 40px; height:auto!important}
+#articles>.row {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:0}
+#articles>.row:after {display:none}
+#articles>.row>.article {
+  position:static!important; width:auto!important; margin:0; padding:0; transform:none!important;
+  opacity:1!important; animation:none!important; pointer-events:auto!important; transition:none
+}
+#articles .article[hidden] {display:none!important}
+#cd-timeline [data-aos], #prenext-posts [data-aos] {opacity:1!important; transform:none!important; pointer-events:auto!important}
+.block-with-text:before,.block-with-text:after {display:none!important}
+#articles .article .card {display:flex; flex-direction:column; overflow:hidden; margin:0; height:100%; transition:box-shadow .26s,transform .26s}
+#articles .article .card:hover {box-shadow:0 10px 30px #0b333b1f; transform:translateY(-4px)}
+article .card-image {position:relative; border-radius:14px 14px 0 0; overflow:hidden}
+article .card-image:after {position:absolute; content:""; inset:0; background:linear-gradient(180deg,transparent 24%,rgba(3,23,37,.08) 45%,rgba(5,24,37,.8)); pointer-events:none}
+article .card .card-image img,article .card .tag-image img {height:195px; object-fit:cover; opacity:1; border-radius:0; transition:transform .6s}
+article .card a:hover .card-image img {transform:scale(1.04)}
+article .card .card-image .card-title {
+  color:#fff!important; padding:18px 20px; z-index:1; text-shadow:0 1px 6px #081e3255;
+  font-weight:500; font-size:clamp(18px,1.5vw,22px); line-height:1.48; letter-spacing:.4px
+}
+#articles .article .card .card-content {display:flex; flex:1; flex-direction:column; justify-content:space-between; padding:17px 21px 15px}
+article .article-content .summary,body.DarkMode article .article-content .summary {
+  font-size:15px!important; line-height:1.8!important; color:var(--light-ink)!important; height:auto!important; max-height:none!important;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden
+}
+#articles .publish-info {display:flex; justify-content:space-between; gap:6px; margin:16px 0 0; color:var(--light-ink); font-size:13px; align-items:center}
+#articles .publish-info i {margin-right:5px}
+#articles .publish-info .publish-author, #articles .publish-info a {color:var(--sea); font-size:13px}
+#articles .card-action.article-tags {position:static; padding:12px 20px; border-top:1px solid var(--rule); background:transparent}
+body .article-tags .chip.bg-color, body .article-tag .chip.bg-color, body.DarkMode .article .chip.bg-color {
+  background:var(--soft)!important; color:var(--sea)!important; font-weight:400; font-size:12px;
+  box-shadow:none; margin:0 4px 0 0; line-height:25px; height:25px; padding:0 11px
+}
+/* Inner pages and global controls */
+.content .chip-container, .content #aboutme {position:relative; z-index:2; margin:-35px auto 32px!important; max-width:900px}
+.chip-container .card .tag-title {color:var(--ink); font-size:1.25rem}
+.chip-container .card .tag-chips {margin-top:14px}
+.chip-container .tag-chips .chip {background:var(--soft)!important; color:var(--sea)!important; box-shadow:none}
+.chip-container .tag-chips .chip.chip-active {background:#176c68!important; color:white!important}
+.container.reading-list {max-width:780px; margin-bottom:48px}
+.reading-list a {display:flex; padding:20px 0; align-items:center; gap:22px; border-bottom:1px solid var(--rule); color:var(--ink); font-size:17px}
+.reading-list time,.reading-list i {font-size:14px; color:var(--light-ink); white-space:nowrap}
+.reading-list a:hover {color:var(--sea)}
+.reading-list i {margin-left:auto}
+#aboutme .small-letter, .small-letter {
+  max-width:760px; margin:0 auto; padding:46px clamp(24px,6vw,75px); line-height:2; font-size:17px; text-align:left
+}
+.small-letter.center {text-align:center; margin-top:30px}
+.letter-logo {display:block; width:48px; margin:0 auto 24px; transform:scale(2.4)}
+.letter-copy p {margin:1.2em 0; font-size:inherit; line-height:1.95}
+.letter-copy p:first-child {font-size:21px; font-weight:600}
+.letter-links {margin-top:30px; padding-top:20px; border-top:1px solid var(--rule); display:flex; gap:25px; flex-wrap:wrap; justify-content:center}
+.letter-links a {color:var(--sea); font-size:15px}
+#artDetail {max-width:860px; margin-left:auto; margin-right:auto}
+#articleContent {font-size:17px; line-height:2; color:var(--ink)}
+#articleContent p {font-size:inherit; line-height:2; margin:1em 0}
+#articleContent h2 {font-size:1.42em; color:var(--ink); margin:1.65em 0 .6em}
+#articleContent blockquote {border-left:4px solid var(--sea); background:var(--soft); color:var(--ink)}
+#artDetail .post-info, #artDetail .post-cate, #artDetail .post-category {color:var(--light-ink)}
+#artDetail .card-content.article-card-content {padding:16px clamp(25px,5.5vw,68px) 30px}
+#artDetail .card-content.article-card-content hr:last-child, #artDetail .article-card-content + hr {display:none}
+#artDetail #prenext-posts {max-width:100%; margin:22px auto 38px}
+#artDetail .tag_share,#artDetail .tag_share ~ hr {display:none!important}
+.post-neighbors {display:flex; justify-content:space-between; gap:18px}
+.post-neighbors a {font-size:15px; line-height:1.65; color:var(--sea); padding:10px 3px; max-width:49%}
+.post-neighbors a:last-child {text-align:right}
+.post-neighbors small {display:block; font-size:13px; color:var(--light-ink)}
+#cd-timeline .cd-timeline-img, body #backTop .btn-floating, .progress-bar {background:#197a74!important}
+#cd-timeline .card .card-title {font-size:19px}
+#backTop .btn-floating {width:44px; height:44px; box-shadow:var(--shade)}
+#backTop .btn-floating i {font-size:18px; line-height:44px}
+.site-foot {display:flex; justify-content:center; gap:8px 24px; flex-wrap:wrap; padding:26px 20px; color:var(--light-ink); background:var(--paper); font-size:13px}
+.site-foot a {color:var(--sea)}
+#searchModal {width:min(91vw,580px); max-height:76vh; border-radius:18px; color:var(--ink); background:var(--paper)!important}
+#searchModal .modal-content {padding:22px 28px}
+.find-top {display:flex; align-items:center; justify-content:space-between}
+#find-label {font-size:20px; font-weight:600; color:var(--ink)}
+.find-top button {width:40px; height:40px; font-size:22px; color:var(--ink)}
+#searchModal #find-post {font-size:16px; color:var(--ink); margin:12px 0 16px; box-sizing:border-box}
+#searchModal #find-post::placeholder {color:var(--light-ink)}
+.result-info,.results span {font-size:14px; color:var(--light-ink)}
+.results a {display:block; padding:14px 0; border-bottom:1px solid var(--rule); line-height:1.65}
+.results strong {color:var(--sea); display:block; font-size:17px; font-weight:600; margin-bottom:3px}
+@media(max-width:992px) {
+  body .container {width:91%}
+  #articles>.row {grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+  #navContainer {width:95%}
+  header .nav-menu a {padding:0 10px}
+  header .brand-logo {white-space:nowrap}
+}
+@media(max-width:660px) {
+  body .container {width:90%}
+  #articles>.row {grid-template-columns:1fr}
+  header .brand-logo .logo-span {font-size:17px}
+  header #headNav .brand-logo .logo-img {width:25px; height:25px; margin-right:1px}
+  header #headNav .brand-logo .waves-effect {height:56px}
+  header #headNav .nav-menu a {padding:0 9px}
+  header #headNav .sidenav-trigger {margin:0 6px}
+  .bg-cover {margin-top:-56px!important}
+  section.index-cover {height:clamp(392px,54svh,495px); padding-top:38px}
+  .index-cover .title {font-size:42px}
+  .index-cover p.description {max-width:290px; margin:12px auto 22px; letter-spacing:.5px}
+  .home-actions {gap:12px}
+  .home-actions a {font-size:14px; padding:11px 18px; gap:7px}
+  .scene-dots button {min-width:35px}
+  .post-heading {padding:22px 0 14px}
+  .post-heading h2 {font-size:18px}
+  .post-heading h2 i {margin-right:6px; font-size:16px}
+  .post-filters {gap:0}
+  .post-filters button {padding:7px 12px; font-size:13px}
+  .bg-cover h1.post-title {font-size:28px; letter-spacing:.5px}
+  .bg-cover:not(.index-cover), .bg-cover.post-cover {height:238px!important}
+  article .card .card-image .card-title {font-size:20px}
+  #articleContent,.small-letter,#aboutme .small-letter {font-size:16px}
+  .reading-list a {gap:12px; font-size:15px}
+  .reading-list time {font-size:12px}
+  #searchModal .modal-content {padding:15px 20px}
+  .site-foot {column-gap:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*:before,*:after {transition:none!important; animation:none!important}
+}
