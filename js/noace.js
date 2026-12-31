@@ -24,13 +24,29 @@
     });
   }
   const filters = all('[data-kind]');
+  const empty = $one('.filter-empty');
   filters.forEach(btn => btn.addEventListener('click', () => {
     filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
     all('#articles .article').forEach(card => {
       const matches = all('.post-category', card).some(c => c.textContent.trim() === btn.dataset.kind);
       card.hidden = Boolean(btn.dataset.kind) && !matches;
+      if (!card.hidden) shown++;
     });
+    if (empty) {
+      empty.hidden = shown > 0 || !btn.dataset.kind;
+      if (!empty.hidden) {
+        $one('p', empty).textContent = btn.dataset.caption;
+        const sectionLink = $one('.section-link', empty);
+        sectionLink.href = btn.dataset.url;
+        sectionLink.textContent = '「' + btn.dataset.kind + '」暂时还没有文章';
+      }
+    }
   }));
+  $one('.filter-empty button')?.addEventListener('click', () => {
+    filters[0].click();
+    filters[0].focus({preventScroll:true});
+  });
   const current = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
   all('.nav-item > a, .m-nav-item > a').forEach(a => {
     const link = a.pathname.replace(/\/$/, '');
